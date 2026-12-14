@@ -1,13 +1,13 @@
 {
   "domain": "refoss_em16_http",
   "name": "Refoss EM16 HTTP",
+  "categories": ["energy.meters_monitoring"],
   "codeowners": ["@R4ZZB3RRY"],
   "config_flow": true,
+  "connectivity": ["network"],
   "documentation": "https://github.com/R4ZZB3RRY/ha-refoss-em16",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/R4ZZB3RRY/ha-refoss-em16/issues",
-  "version": "0.1.0",
-  "categories": ["energy.meters_monitoring"],
-  "connectivity": ["network"]
+  "version": "0.1.0"
 }

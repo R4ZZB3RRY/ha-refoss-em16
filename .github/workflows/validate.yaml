@@ -25,6 +25,12 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
+          # Topics and the repository description are GitHub metadata. This
+          # workflow's token cannot set them. Add both in the repository
+          # settings (a description, and topics such as home-assistant) before
+          # submitting the repository to the Marketplace catalog, then remove
+          # this ignore list.
+          ignore: topics description
 
   pytest:
     name: Pytest
