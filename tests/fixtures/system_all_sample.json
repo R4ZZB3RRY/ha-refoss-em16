@@ -1,0 +1,18 @@
+{
+  "all": {
+    "system": {
+      "hardware": {
+        "type": "em16",
+        "subType": "us",
+        "version": "3.0.0",
+        "chipType": "esp32",
+        "uuid": "25091705642473740701c4e7ae210408",
+        "macAddress": "c4:e7:ae:21:04:08"
+      },
+      "firmware": {
+        "version": "3.1.12",
+        "innerIp": "172.18.50.55"
+      }
+    }
+  }
+}

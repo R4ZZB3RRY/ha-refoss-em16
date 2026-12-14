@@ -1,0 +1,44 @@
+{
+  "electricity": [
+    {
+      "channel": 1,
+      "current": 8446,
+      "voltage": 122533,
+      "power": 983691,
+      "mConsume": 469311,
+      "factor": 0.9504
+    },
+    {
+      "channel": 2,
+      "current": 0,
+      "voltage": 122544,
+      "power": 0,
+      "mConsume": 113528,
+      "factor": 0
+    },
+    {
+      "channel": 7,
+      "current": 914,
+      "voltage": 121349,
+      "power": 96812,
+      "mConsume": 212589,
+      "factor": 0.8727
+    },
+    {
+      "channel": 8,
+      "current": 188,
+      "voltage": 121330,
+      "power": 21188,
+      "mConsume": 116308,
+      "factor": 0.9265
+    },
+    {
+      "channel": 18,
+      "current": 0,
+      "voltage": 164,
+      "power": 0,
+      "mConsume": 0,
+      "factor": 0
+    }
+  ]
+}

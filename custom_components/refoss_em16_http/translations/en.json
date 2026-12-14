@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the EM16",
+        "description": "Enter the address of the EM16. Home Assistant polls it on the local network.",
+        "data": {
+          "host": "Host",
+          "name": "Name",
+          "scan_interval": "Scan interval"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the EM16.",
+          "name": "Shown as the device name. Leave blank for Refoss EM16.",
+          "scan_interval": "Seconds between polls. 10 seconds is a good default on Wi-Fi."
+        }
+      },
+      "reconfigure": {
+        "description": "Update the address of {name}.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP address or hostname of this EM16."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect. Check the address and that the device is on the network.",
+      "invalid_response": "The device responded, but the reply could not be read.",
+      "not_em16": "This host did not identify itself as a Refoss EM16.",
+      "invalid_host": "Enter an IP address or hostname.",
+      "invalid_scan_interval": "Enter a whole number of seconds from 5 to 3600.",
+      "wrong_device": "That address belongs to a different device than the one already set up."
+    },
+    "abort": {
+      "already_configured": "This device is already configured. Its address was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "EM16 options",
+        "description": "Choose how often to read power and energy from the device.",
+        "data": {
+          "scan_interval": "Scan interval"
+        },
+        "data_description": {
+          "scan_interval": "Seconds between polls. 10 seconds is a good default on Wi-Fi."
+        }
+      }
+    },
+    "error": {
+      "invalid_scan_interval": "Enter a whole number of seconds from 5 to 3600."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "power": {
+        "name": "{channel_name} power"
+      },
+      "voltage": {
+        "name": "{channel_name} voltage"
+      },
+      "current": {
+        "name": "{channel_name} current"
+      },
+      "power_factor": {
+        "name": "{channel_name} power factor"
+      },
+      "this_month_energy": {
+        "name": "{channel_name} this month energy"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      }
+    }
+  }
+}
