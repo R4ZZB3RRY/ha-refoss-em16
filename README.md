@@ -30,7 +30,7 @@ On a Home Assistant version that still uses HACS as a custom integration: HACS â
 
 Setup calls `Appliance.System.All` and uses the device UUID as the config-entry unique id. Adding the same monitor again updates its address instead of creating a second copy.
 
-The integration then polls `Appliance.Control.ElectricityX` (every channel, `channel` 65535) and `Appliance.System.Runtime` on Home Assistant's shared aiohttp session. Each request is signed `md5(messageId + key + timestamp)` with an empty key, times out after 5 seconds, and is retried once. A failed electricity poll marks the sensors unavailable. It does not write zeros, which would look like the monthly energy counter reset.
+The integration then polls `Appliance.Control.ElectricityX` (every channel, `channel` 65535) and `Appliance.System.Runtime`. Each request is signed `md5(messageId + key + timestamp)` with an empty key, sent as compact JSON (no spaces) with `Content-Length` and `Connection: close` on a new TCP connection, times out after 15 seconds, and is retried once. The shared Home Assistant HTTP session is not used: its keep-alive pool and default `json=` body (spaces, `Accept-Encoding`) are the requests this firmware drops. A failed electricity poll marks the sensors unavailable. It does not write zeros, which would look like the monthly energy counter reset.
 
 To change the poll interval later, open the integration's options. To change the IP, use **Reconfigure** on the config entry.
 

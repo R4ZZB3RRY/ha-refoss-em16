@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from hashlib import md5
+import json
 import time
 import urllib.parse
 import uuid
@@ -108,6 +109,17 @@ def electricity_request_payload() -> dict[str, object]:
 def electricity_request() -> tuple[str, dict[str, object]]:
     """Namespace and payload for a full electricity poll."""
     return NS_ELECTRICITY, electricity_request_payload()
+
+
+def encode_payload(envelope: dict[str, object]) -> bytes:
+    """JSON with no spaces.
+
+    aiohttp's default ``json=`` uses ``json.dumps``, which inserts a space
+    after every ``:`` and ``,``. ``refoss_ha`` posts that form. This firmware
+    answers a compact body (the shape that returns GETACK) and drops the
+    spaced one with an empty reply.
+    """
+    return json.dumps(envelope, separators=(",", ":")).encode("utf-8")
 
 
 def normalize_host(host: str) -> str:

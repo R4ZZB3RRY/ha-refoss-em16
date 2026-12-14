@@ -32,6 +32,8 @@ def _load(name: str) -> types.ModuleType:
 
 _CONST = _load("const")
 _PROTOCOL = _load("protocol")
+_ERRORS = _load("errors")
+_CLIENT = _load("client")
 
 
 @pytest.fixture(scope="session")
@@ -44,3 +46,15 @@ def const():
 def protocol():
     """The signing and parsing module."""
     return _PROTOCOL
+
+
+@pytest.fixture(scope="session")
+def errors():
+    """The exception types."""
+    return _ERRORS
+
+
+@pytest.fixture(scope="session")
+def em16_client():
+    """The HTTP client module."""
+    return _CLIENT

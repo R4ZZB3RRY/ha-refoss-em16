@@ -24,9 +24,9 @@ DEFAULT_SCAN_INTERVAL = 10
 MIN_SCAN_INTERVAL = 5
 MAX_SCAN_INTERVAL = 3600
 
-# The device is on Wi-Fi and usually answers in well under a second, but it
-# sometimes drops the TCP connection. One retry covers that.
-REQUEST_TIMEOUT_SECONDS = 5
+# Wi-Fi to this ESP32 is often around 200 ms and sometimes stalls. 15 seconds
+# covers a slow connect or read; a rejected request still fails immediately.
+REQUEST_TIMEOUT_SECONDS = 15
 REQUEST_RETRIES = 1
 RETRY_DELAY_SECONDS = 0.3
 

@@ -53,6 +53,23 @@ def test_electricity_request_uses_the_verified_envelope(protocol) -> None:
     assert body["payload"] != {}
 
 
+def test_payload_json_is_compact_and_signed(protocol) -> None:
+    """System.All is signed, and the body has no spaces for this firmware."""
+    envelope = protocol.build_request(
+        "Appliance.System.All",
+        {},
+        message_id=MESSAGE_ID,
+        timestamp=TIMESTAMP,
+    )
+    raw = protocol.encode_payload(envelope)
+    assert b" " not in raw
+    assert b'"namespace":"Appliance.System.All"' in raw
+    parsed = json.loads(raw)
+    assert parsed["header"]["sign"] == protocol.compute_sign(MESSAGE_ID, TIMESTAMP)
+    assert parsed["header"]["sign"] != ""
+    assert parsed["payload"] == {}
+
+
 def test_generated_message_id_is_32_lowercase_hex(protocol) -> None:
     body = protocol.build_request("Appliance.System.All", {}, timestamp=TIMESTAMP)
     message_id = body["header"]["messageId"]

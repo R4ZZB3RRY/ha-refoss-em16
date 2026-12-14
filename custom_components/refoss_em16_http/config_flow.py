@@ -14,7 +14,6 @@ from homeassistant.config_entries import (
     OptionsFlowWithReload,
 )
 from homeassistant.core import callback
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     NumberSelector,
     NumberSelectorConfig,
@@ -105,10 +104,10 @@ class RefossEM16ConfigFlow(ConfigFlow, domain=DOMAIN):
                 try:
                     info = await self._async_probe(host)
                 except EM16ConnectionError as err:
-                    _LOGGER.debug("Reconfigure could not reach %s: %s", host, err)
+                    self._log_probe_failure(host, err)
                     errors["base"] = "cannot_connect"
                 except EM16ResponseError as err:
-                    _LOGGER.debug("Reconfigure got a bad reply from %s: %s", host, err)
+                    self._log_probe_failure(host, err)
                     errors["base"] = "invalid_response"
                 else:
                     if not is_em16(info):
@@ -151,10 +150,10 @@ class RefossEM16ConfigFlow(ConfigFlow, domain=DOMAIN):
         try:
             info = await self._async_probe(host)
         except EM16ConnectionError as err:
-            _LOGGER.debug("Setup could not reach %s: %s", host, err)
+            self._log_probe_failure(host, err)
             errors["base"] = "cannot_connect"
         except EM16ResponseError as err:
-            _LOGGER.debug("Setup got a bad reply from %s: %s", host, err)
+            self._log_probe_failure(host, err)
             errors["base"] = "invalid_response"
         else:
             if not is_em16(info):
@@ -181,8 +180,20 @@ class RefossEM16ConfigFlow(ConfigFlow, domain=DOMAIN):
         return errors, None
 
     async def _async_probe(self, host: str) -> SystemInfo:
-        session = async_get_clientsession(self.hass)
-        return await EM16Client(session, host).async_get_system()
+        client = EM16Client(host)
+        try:
+            return await client.async_get_system()
+        finally:
+            await client.async_close()
+
+    def _log_probe_failure(self, host: str, err: Exception) -> None:
+        """Log the transport error. Warning is visible in the HA system log."""
+        _LOGGER.warning(
+            "Refoss EM16 at %s failed during setup: %s",
+            host,
+            err,
+            exc_info=err,
+        )
 
     @staticmethod
     @callback
